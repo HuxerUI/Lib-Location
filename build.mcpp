@@ -1,0 +1,25 @@
+// huxerui.rules schedules the composable transform and resource compiler.
+
+import mcpp;
+import huxerui.rules;
+
+#include <filesystem>
+#include <string>
+#include <string_view>
+
+int main() {
+    if (std::string_view(mcpp::target_os()) == "linux" && std::string_view(mcpp::target_env()) != "android") {
+        // Use the same GIO payload as the Linux HuxerUI runtime.
+        const std::filesystem::path glib(mcpp::xpkg_dir("xim", "glib"));
+        if (glib.empty()) {
+            mcpp::warning("Location requires the HuxerUI Linux GLib payload.");
+            return 1;
+        }
+        mcpp::include_dir((glib / "include/glib-2.0").string().c_str());
+        for (const auto* lib : {"lib", "lib64"}) {
+            const auto config = glib / lib / "glib-2.0/include";
+            if (std::filesystem::is_directory(config)) mcpp::include_dir(config.string().c_str());
+        }
+    }
+    return huxerui::rules::configure({}) ? 0 : 1;
+}

@@ -1,0 +1,4 @@
+-keep class org.huxerui.lib.location.LocationBridge { *; }
+-keep class org.huxerui.lib.location.LocationBridge$* { *; }
+-keep class org.huxerui.lib.location.FusedLocationHelper { *; }
+-keep class org.huxerui.lib.location.FusedLocationHelper$* { *; }

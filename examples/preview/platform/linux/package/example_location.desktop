@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Location Preview
+Exec=example_location
+Icon=example_location
+Categories=Utility;
+Terminal=false

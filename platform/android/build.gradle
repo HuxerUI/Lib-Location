@@ -1,0 +1,32 @@
+plugins {
+    id "com.android.library"
+}
+
+dependencies {
+    // FusedLocationProviderClient is used automatically when Google Play Services is available;
+    // LocationBridge falls back transparently to AOSP LocationManager on devices without GMS
+    // or in builds that exclude com.google.android.gms.
+    implementation "com.google.android.gms:play-services-location:21.3.0"
+    testImplementation "junit:junit:4.13.2"
+}
+
+android {
+    namespace = "org.huxerui.lib.location"
+    compileSdk = 36
+
+    defaultConfig {
+        minSdk = 23
+        consumerProguardFiles "consumer-rules.pro"
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    testOptions {
+        unitTests {
+            returnDefaultValues = true
+        }
+    }
+}
