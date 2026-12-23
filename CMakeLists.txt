@@ -81,11 +81,6 @@ if (HUXERUI_LIBRARY_GRAPH_ONLY)
 endif ()
 
 target_compile_features(huxerui_location PUBLIC cxx_std_20)
-if (TARGET HuxerUI::huxerui_static)
-    target_link_libraries(huxerui_location PUBLIC HuxerUI::huxerui_static)
-else ()
-    target_link_libraries(huxerui_location PUBLIC HuxerUI::huxerui)
-endif ()
 
 if (IOS)
     target_compile_options(huxerui_location PRIVATE "$<$<COMPILE_LANGUAGE:OBJCXX>:-fobjc-arc>")
