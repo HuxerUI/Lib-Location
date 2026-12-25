@@ -9,7 +9,7 @@ name = "Location Preview"
 id   = "org.huxerui.lib.location.preview"
 
 [dependencies]
-huxerui.huxerui = "0.9.0"
+huxerui.huxerui = "0.9.5"
 Location = { path = "../.." }
 
 # `app` is a program on the desktop and the Web and the application's shared library on Android.
